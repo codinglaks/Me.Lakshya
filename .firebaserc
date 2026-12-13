@@ -1,6 +1,15 @@
-
 {
   "projects": {
     "default": "melakshya-b17a1"
-  }
+  },
+  "targets": {
+    "melakshya-b17a1": {
+      "hosting": {
+        "production": [
+          "me-lakshya"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
