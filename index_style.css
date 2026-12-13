@@ -1381,3 +1381,69 @@ img.tool-tile{ object-fit: cover; background: #1F2430; }
 .tool{ width: 58px; }
 .tool-name{ max-width: 100%; font-size: .63rem; letter-spacing: -.01em; }
 @media (max-width: 640px){ .tool{ width: 54px; } .tool-name{ font-size: .6rem; } }
+
+/* ======================================================================
+   Small-screen fixes
+   - YouTube / Facebook / Instagram / Pinterest chips are the same size as LinkedIn & GitHub
+   - nothing is wider than the screen, even at high browser zoom
+   ====================================================================== */
+body{ overflow-x: clip; }
+@media (max-width: 420px){
+  .link-dock{ flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 14px; }
+  .link-dock > .link-chip,
+  .link-drop,
+  .link-drop .link-chip{ width: 100%; }
+  .link-drop .drop-toggle{ box-sizing: border-box; }
+  .drop-menu{ min-width: 0; }
+}
+
+/* timeline + badges can shrink */
+.timeline{ grid-template-columns: minmax(0, 1fr); }
+.tl-item, .tl-card{ min-width: 0; }
+.tl-card{ overflow-wrap: anywhere; }
+@media (max-width: 560px){
+  .title-note{ display: block; width: fit-content; max-width: 100%; white-space: normal; }
+}
+@media (max-width: 420px){
+  .timeline::before{ left: 17px; }
+  .tl-item{ padding-left: 50px; }
+  .tl-dot{ width: 36px; height: 36px; top: 6px; }
+  .tl-dot .icon{ width: 18px; height: 18px; }
+  .tl-card{ padding: 16px; }
+  .section-title{ overflow-wrap: anywhere; }
+}
+@media (max-width: 300px){
+  .tl-item{ padding-left: 42px; }
+  .timeline::before{ left: 13px; }
+  .tl-dot{ width: 28px; height: 28px; top: 8px; }
+  .tl-dot .icon{ width: 14px; height: 14px; }
+  .tl-card{ padding: 12px; }
+}
+
+/* very narrow / heavily zoomed screens */
+.exp-card, .feature-card, .contact-card, .game-card, .game-info{ min-width: 0; }
+.exp-card, .hobby-name, .hobby-desc, .stack-table th, .stack-table td{ overflow-wrap: anywhere; }
+@media (max-width: 260px){
+  .stack-table th, .stack-table td{ padding: 10px 8px; }
+  .stack-table tbody th{ width: auto; font-size: .74rem; }
+  .tool{ width: 46px; }
+  .tool-tile{ width: 34px; height: 34px; }
+  .tool-name{ font-size: .56rem; }
+  .hobby-cell{ width: 42%; }
+  .hobby-img{ max-width: 64px; }
+  .hobby-name{ font-size: .78rem; }
+  .hobby-desc{ font-size: .76rem; }
+  .exp-card{ padding: 18px 14px; }
+  .chip-list li{ font-size: .72rem; padding: 5px 9px; }
+}
+.footer-links{ flex-wrap: wrap; }
+.footer-loc, .footer-links, .footer-copy{ min-width: 0; }
+
+/* phones: an opened dropdown pushes the chips below it down instead of covering them */
+@media (max-width: 420px){
+  .drop-menu{
+    position: static; width: 100%; margin-top: 8px;
+    display: none; opacity: 1; visibility: visible; transform: none; transition: none;
+  }
+  .link-drop.is-open .drop-menu{ display: flex; animation: fadeIn .25s var(--ease) both; }
+}
