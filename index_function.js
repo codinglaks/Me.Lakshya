@@ -47,8 +47,8 @@
     pendingEls.forEach((el) => revealObserver.observe(el));
   }
 
-  /* Hero portrait tilt (mouse devices only) */
-  const heroFrame = document.querySelector('.hero-frame');
+  /* Profile photo tilt (mouse devices only) */
+  const heroFrame = document.querySelector('.pf-avatar');
   const supportsHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (heroFrame && supportsHoverFine && !prefersReducedMotion) {
@@ -65,7 +65,7 @@
 
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          heroFrame.style.transform = `rotateX(${targetX}deg) rotateY(${targetY}deg)`;
+          heroFrame.style.transform = `perspective(700px) rotateX(${targetX}deg) rotateY(${targetY}deg)`;
           ticking = false;
         });
         ticking = true;

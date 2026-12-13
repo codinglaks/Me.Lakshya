@@ -72,33 +72,39 @@
 
 <main>
 
-  <!-- Banner -->
-  <section class="banner" aria-label="Profile banner" data-reveal>
-    <div class="banner-frame">
-      <img src="assets/banner/banner.gif" alt="Lakshya Singh — animated profile banner" class="banner-img" width="960" height="320" loading="eager" decoding="async">
-    </div>
-  </section>
+  <!-- Profile card: banner + photo + intro share one frame -->
+  <section class="profile" id="about" aria-label="About Lakshya Singh" data-reveal>
+    <div class="pf-aura" aria-hidden="true"></div>
+    <div class="pf-frame">
+      <div class="pf-card">
 
-  <!-- Hero / about -->
-  <section class="hero" id="about">
-    <div class="hero-inner">
-      <div class="hero-media" data-reveal>
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-frame">
-
-          <img src="assets/logo/profilepic.webp" alt="Portrait of Lakshya Singh" class="hero-img" loading="eager" fetchpriority="high" decoding="async">
+        <div class="pf-cover">
+          <img class="pf-cover-img" src="assets/banner/banner.gif" alt="Lakshya Singh — Full Stack Web Developer banner" width="960" height="320" loading="eager" fetchpriority="high" decoding="async">
+          <span class="pf-corner pf-corner--tl" aria-hidden="true"></span>
+          <span class="pf-corner pf-corner--tr" aria-hidden="true"></span>
         </div>
-      </div>
 
-      <div class="hero-content" data-reveal>
-        <p class="eyebrow"><svg class="icon icon-sm"><use href="#icon-pin"></use></svg> Prayagraj, Uttar Pradesh</p>
-        <h1 class="hero-title">Lakshya Singh</h1>
-        <p class="hero-role">Web Developer &amp; Creative Freelancer</p>
-        <p class="hero-text">I am a passionate and creative web developer from Prayagraj, Uttar Pradesh. I've completed my Bachelor of Computer Applications (BCA), studying programming, web development and core IT concepts. Beyond code, I'm drawn to photography, video editing and exploring new technology — I believe in learning, improving, and turning creative ideas into meaningful projects.</p>
-        <a href="#work" class="btn btn-primary">
-          Explore My Work
-          <svg class="icon icon-sm"><use href="#icon-arrow"></use></svg>
-        </a>
+        <div class="pf-body">
+          <div class="pf-avatar">
+            <span class="pf-avatar-ring">
+              <img class="pf-avatar-img" src="assets/logo/profilepic.webp" alt="Portrait of Lakshya Singh" width="800" height="800" loading="eager" decoding="async">
+            </span>
+            <span class="pf-status" title="Open to opportunities" aria-hidden="true"></span>
+          </div>
+
+          <div class="pf-info">
+            <p class="eyebrow"><svg class="icon icon-sm"><use href="#icon-pin"></use></svg> Prayagraj, Uttar Pradesh</p>
+            <h1 class="hero-title">Lakshya Singh</h1>
+            <p class="hero-role">Web Developer &amp; Creative Freelancer</p>
+            <p class="pf-open"><span class="pf-open-dot" aria-hidden="true"></span>Open to opportunities</p>
+            <p class="hero-text">I am a passionate and creative web developer from Prayagraj, Uttar Pradesh. I've completed my Bachelor of Computer Applications (BCA), studying programming, web development and core IT concepts. Beyond code, I'm drawn to photography, video editing and exploring new technology — I believe in learning, improving, and turning creative ideas into meaningful projects.</p>
+            <div class="pf-actions">
+              <a href="#work" class="btn btn-primary">Explore My Work <svg class="icon icon-sm"><use href="#icon-arrow"></use></svg></a>
+              <a href="assets/resume/resume.html" class="btn btn-outline"><svg class="icon icon-sm"><use href="#icon-file"></use></svg> View Resume</a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -234,7 +240,7 @@
       <p class="section-sub">From school to code, content and freelance work — the steps that shaped who I am today.</p>
     </div>
 
-    <ol class="timeline">
+    <ol class="journey-line">
       <li class="tl-item" data-reveal>
         <span class="tl-dot" aria-hidden="true"><svg class="icon"><use href="#icon-cap"></use></svg></span>
         <div class="tl-card">
