@@ -1544,34 +1544,9 @@ html{ scroll-padding-top: 74px; }
    Performance fixes (zoom / resize lag + banner)
    Same colours and layout; the costly effects are made cheap.
    ====================================================================== */
-/* The fixed mesh glow stays, but it no longer drifts, so zooming or scrolling never re-paints it */
+/* Only the endless background drift is switched off; every colour, glow, grain and border stays exactly as in the original */
 body::after,
 [data-theme="dark"] body::after{ animation: none !important; will-change: auto; }
-
-/* Dot grid stays; the full-screen SVG noise + blend mode (very costly on zoom) is dropped */
-body::before{
-  mix-blend-mode: normal; opacity: .10;
-  background-image: radial-gradient(color-mix(in srgb, var(--purple-deep) 70%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-[data-theme="dark"] body::before{ opacity: .14; }
-
-/* Glow behind the profile card: a soft gradient instead of a 64px blur filter */
-.pf-aura{
-  filter: none; opacity: .55;
-  background: radial-gradient(62% 70% at 50% 50%, color-mix(in srgb, var(--purple) 42%, transparent), color-mix(in srgb, var(--pink-red) 20%, transparent) 55%, transparent 78%);
-}
-:root[data-theme="dark"] .pf-aura{ opacity: .62; }
-
-/* Border gradient no longer animates (it re-painted every frame next to the animated banner) */
-.pf-frame{ animation: none; background-size: 100% 100%; }
-.pf-avatar{ will-change: auto; }
-
-/* Header: near-solid instead of live backdrop blur, so it is cheap to scroll and zoom */
-.site-header{
-  background: color-mix(in srgb, var(--bg-0) 92%, transparent);
-  backdrop-filter: none; -webkit-backdrop-filter: none;
-}
 
 /* Banner: a light still frame shows instantly while the animation loads */
 .pf-cover{
