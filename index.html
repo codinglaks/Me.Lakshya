@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
+<link rel="preload" as="image" href="assets/banner/banner.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="index_style.css">
 </head>
 <body>
@@ -58,14 +59,31 @@
 <header class="site-header" id="top">
   <div class="header-inner">
     <div class="header-left">
-      <a href="#top" class="brand-group" aria-label="Lakshya Singh — Career, back to top">
+      <a href="#top" class="brand-group" aria-label="Lakshya Singh, back to top">
         <img src="assets/logo/headericon.webp" alt="Lakshya Singh logo" class="brand-logo" loading="eager" decoding="async">
-        <span class="brand">Lakshya<span class="brand-dot">.</span>Career</span>
+        <span class="brand">Lakshya Singh</span>
       </a>
     </div>
+    <nav class="site-nav" id="siteNav" aria-label="Page sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#games">Play Zone</a></li>
+        <li><a href="#melakshya">Me.Lakshya</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
       <svg class="icon icon-sun-ico"><use href="#icon-sun"></use></svg>
       <svg class="icon icon-moon-ico"><use href="#icon-moon"></use></svg>
+    </button>
+    <button class="theme-toggle nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+      <span class="nav-bars" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
 </header>
@@ -79,7 +97,10 @@
       <div class="pf-card">
 
         <div class="pf-cover">
-          <img class="pf-cover-img" src="assets/banner/banner.gif" alt="Lakshya Singh — Full Stack Web Developer banner" width="960" height="320" loading="eager" fetchpriority="high" decoding="async">
+          <picture>
+            <source type="image/webp" srcset="assets/banner/banner.webp">
+            <img class="pf-cover-img" src="assets/banner/banner.gif" alt="Lakshya Singh — Full Stack Web Developer banner" width="960" height="320" loading="eager" fetchpriority="high" decoding="async">
+          </picture>
           <span class="pf-corner pf-corner--tl" aria-hidden="true"></span>
           <span class="pf-corner pf-corner--tr" aria-hidden="true"></span>
         </div>

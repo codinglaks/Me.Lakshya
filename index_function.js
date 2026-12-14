@@ -154,7 +154,10 @@
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }, { passive: true });
-  window.addEventListener('resize', update);
+  let resizeTick = false;
+  window.addEventListener('resize', function () {
+    if (!resizeTick) { resizeTick = true; window.requestAnimationFrame(function () { resizeTick = false; update(); }); }
+  }, { passive: true });
   update();
 })();
 
@@ -1059,4 +1062,58 @@
     if (e.key === 'Escape') { e.stopPropagation(); close(); }
     else if (e.key === 'Tab') { e.preventDefault(); card.querySelector('.tool-pop-close').focus(); }
   }, true);
+})();
+
+
+/* ===== Section navigation: mobile menu + active-section highlight ===== */
+(function () {
+  'use strict';
+  const nav = document.getElementById('siteNav');
+  const btn = document.getElementById('navToggle');
+  if (!nav || !btn) return;
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const desktop = window.matchMedia('(min-width: 1100px)');
+
+  function setOpen(open) {
+    nav.classList.toggle('is-open', open);
+    btn.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setOpen(!nav.classList.contains('is-open'));
+  });
+  links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('is-open') && !e.target.closest('#siteNav') && !e.target.closest('#navToggle')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); btn.focus({ preventScroll: true }); }
+  });
+  function onBreakpoint() { if (desktop.matches) setOpen(false); }
+  if (desktop.addEventListener) desktop.addEventListener('change', onBreakpoint); else desktop.addListener(onBreakpoint);
+
+  /* Highlight the link of the section currently in view */
+  if (!('IntersectionObserver' in window)) return;
+  const map = new Map();
+  links.forEach(function (a) {
+    const sec = document.querySelector(a.getAttribute('href'));
+    if (sec) map.set(sec, a);
+  });
+  const visible = new Set();
+  function paint() {
+    let current = null;
+    map.forEach(function (a, sec) { if (visible.has(sec) && !current) current = a; });   // first in page order
+    links.forEach(function (a) {
+      const on = a === current;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  const spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
+    paint();
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+  map.forEach(function (a, sec) { spy.observe(sec); });
 })();
