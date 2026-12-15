@@ -1353,26 +1353,36 @@ body{ overflow-x: clip; }
   --pf-ov: .46;                          /* how far the photo overlaps the banner (fraction of its size) */
   position: relative; margin-top: 28px; padding: 0 0 44px; isolation: isolate;
 }
-.pf-aura{
-  position: absolute; z-index: -1; inset: 10% 4% 2%;
-  border-radius: 44px; background: linear-gradient(120deg, var(--purple), var(--pink-red));
-  filter: blur(64px); opacity: .30;
+.pf-aura{   /* soft glow behind the card: a static shadow, no blur filter (blur filters are what made phones lag) */
+  position: absolute; z-index: -1; inset: 6% 5% 2%; border-radius: 44px;
+  box-shadow:
+    0 0 70px 14px color-mix(in srgb, var(--purple) 26%, transparent),
+    0 24px 80px 6px color-mix(in srgb, var(--pink-red) 20%, transparent);
 }
-:root[data-theme="dark"] .pf-aura{ opacity: .36; }
+:root[data-theme="dark"] .pf-aura{
+  box-shadow:
+    0 0 70px 14px color-mix(in srgb, var(--purple) 32%, transparent),
+    0 24px 80px 6px color-mix(in srgb, var(--pink-red) 24%, transparent);
+}
 
 /* one gradient border around everything */
 .pf-frame{
   padding: 3px; border-radius: var(--pf-r);
   background: linear-gradient(120deg, var(--purple), var(--pink-red), #FFB36B, var(--pink-red), var(--purple));
-  background-size: 300% 300%; animation: pfShift 14s ease-in-out infinite alternate;
   box-shadow: var(--shadow-lift);
 }
-@keyframes pfShift{ from{ background-position: 0% 50%; } to{ background-position: 100% 50%; } }
 .pf-card{ position: relative; overflow: hidden; border-radius: calc(var(--pf-r) - 3px); background: var(--pf-bg); }
 
 /* banner */
-.pf-cover{ position: relative; z-index: 0; aspect-ratio: 3 / 1; background: #07040D; line-height: 0; }
-.pf-cover-img{ display: block; width: 100%; height: 100%; object-fit: cover; }
+.pf-cover{
+  position: relative; z-index: 0; width: 100%; aspect-ratio: 3 / 1; overflow: hidden; line-height: 0; contain: paint;
+  background: #07040D url("assets/banner/banner-poster.jpg") center / cover no-repeat;   /* still frame while the video loads */
+}
+/* the video is taken out of the layout flow, so it can never stretch the banner box */
+.pf-cover-video, .pf-cover-img{
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: cover; border: 0; pointer-events: none; background: transparent;
+}
 .pf-cover::before{   /* soft vignette so the photo "sits" on the banner */
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, transparent 55%, rgba(7,4,13,.55));
@@ -1402,7 +1412,7 @@ body{ overflow-x: clip; }
   position: relative; flex-shrink: 0;
   width: var(--pf-av); height: var(--pf-av);
   margin-top: calc(var(--pf-av) * var(--pf-ov) * -1);
-  transition: transform .2s ease-out; will-change: transform;
+  transition: transform .2s ease-out;
 }
 .pf-avatar-ring{
   display: block; width: 100%; height: 100%; padding: clamp(3px, .5vw, 5px); border-radius: 30%;
@@ -1548,20 +1558,9 @@ html{ scroll-padding-top: 74px; }
 body::after,
 [data-theme="dark"] body::after{ animation: none !important; will-change: auto; }
 
-/* Banner: a light still frame shows instantly while the animation loads */
-.pf-cover{
-  background: #07040D url("assets/banner/banner-poster.jpg") center / cover no-repeat;
-  contain: paint;
-}
-.pf-cover-img{ background: transparent; }
-
-
 /* ======================================================================
    Banner video (banner.mp4 loops like the old GIF)
    ====================================================================== */
-.pf-cover-video{ display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; background: transparent; }
-.pf-cover-video::-webkit-media-controls,
-.pf-cover-video::-webkit-media-controls-start-playback-button{ display: none !important; -webkit-appearance: none; }
 .pf-card{ isolation: isolate; }
 
 /* ======================================================================
@@ -1582,16 +1581,9 @@ body::after,
   [data-theme="dark"] body::before{ opacity: .10; }
   /* no oversized, bleeding layer */
   body::after{ inset: 0; }
-  /* soft glow behind the profile card without a blur filter */
-  .pf-aura{
-    filter: none; opacity: 1; background: transparent; inset: 6% 5% 2%;
-    box-shadow:
-      0 0 70px 14px color-mix(in srgb, var(--purple) 26%, transparent),
-      0 24px 80px 6px color-mix(in srgb, var(--pink-red) 20%, transparent);
-  }
-  /* gradient border no longer repaints every frame */
-  .pf-frame{ animation: none; }
-  .pf-avatar{ will-change: auto; }
+  /* cheaper shadows on phones (same colours, smaller blur) */
+  :root{ --shadow-soft: 0 8px 20px -12px rgba(91,33,182,.22); --shadow-lift: 0 12px 26px -12px rgba(230,57,105,.26); }
+  :root[data-theme="dark"]{ --shadow-soft: 0 10px 24px -12px rgba(0,0,0,.65); --shadow-lift: 0 14px 30px -14px rgba(255,92,138,.30); }
   /* solid header instead of backdrop blur */
   .site-header{
     -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -1600,7 +1592,5 @@ body::after,
 }
 
 /* While the page is pinch-zoomed (set by JS) every heavy effect is switched off */
-html.is-zoomed body::before,
-html.is-zoomed .pf-aura{ display: none; }
+html.is-zoomed body::before{ display: none; }
 html.is-zoomed .site-header{ -webkit-backdrop-filter: none; backdrop-filter: none; }
-html.is-zoomed .pf-frame{ animation: none; }

@@ -1130,7 +1130,8 @@
     video.defaultMuted = true;
     video.loop = true;
     video.playsInline = true;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const conn = navigator.connection || {};
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || conn.saveData === true;
     const play = () => {
       if (reduce) return;
       const p = video.play();

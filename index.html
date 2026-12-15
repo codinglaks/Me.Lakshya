@@ -13,7 +13,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
 <link rel="preload" as="image" href="assets/banner/banner-poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="index_style.css">
+<link rel="stylesheet" href="index_style.css?v=20261215">
+<!-- Banner sizing is repeated inline on purpose: even if a phone still holds an older cached stylesheet, the video can never stretch the banner -->
+<style>
+.pf-cover{position:relative;width:100%;aspect-ratio:3/1;overflow:hidden;line-height:0;background:#07040D url("assets/banner/banner-poster.jpg") center/cover no-repeat}
+.pf-cover-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none}
+</style>
 </head>
 <body>
 
@@ -684,6 +689,6 @@
   </div>
 </div>
 
-<script src="index_function.js"></script>
+<script src="index_function.js?v=20261215"></script>
 </body>
 </html>
