@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-<link rel="preload" as="image" href="assets/banner/banner.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/banner/banner-poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="index_style.css">
 </head>
 <body>
@@ -97,10 +97,9 @@
       <div class="pf-card">
 
         <div class="pf-cover">
-          <picture>
-            <source type="image/webp" srcset="assets/banner/banner.webp">
-            <img class="pf-cover-img" src="assets/banner/banner.gif" alt="Lakshya Singh — Full Stack Web Developer banner" width="960" height="320" loading="eager" fetchpriority="high" decoding="async">
-          </picture>
+          <video class="pf-cover-video" autoplay muted loop playsinline preload="auto" poster="assets/banner/banner-poster.jpg" width="960" height="320" disablepictureinpicture disableremoteplayback aria-label="Lakshya Singh — Full Stack Web Developer banner">
+            <source src="assets/banner/banner.mp4" type="video/mp4">
+          </video>
           <span class="pf-corner pf-corner--tl" aria-hidden="true"></span>
           <span class="pf-corner pf-corner--tr" aria-hidden="true"></span>
         </div>

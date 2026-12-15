@@ -1117,3 +1117,51 @@
   }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
   map.forEach(function (a, sec) { spy.observe(sec); });
 })();
+
+
+/* Banner video + zoom safety */
+(function () {
+  'use strict';
+  const root = document.documentElement;
+  const video = document.querySelector('.pf-cover-video');
+
+  if (video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const play = () => {
+      if (reduce) return;
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+
+    if (reduce) {
+      video.removeAttribute('autoplay');
+      video.pause();               // poster frame stays visible
+    } else {
+      play();
+      document.addEventListener('visibilitychange', () => { document.hidden ? video.pause() : play(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((e) => { e.isIntersecting ? play() : video.pause(); });
+        }, { threshold: 0.05 }).observe(video);
+      }
+      // strict browsers (battery saver) allow playback after the first touch
+      ['touchstart', 'click'].forEach((ev) => {
+        window.addEventListener(ev, () => { if (video.paused) play(); }, { once: true, passive: true });
+      });
+    }
+  }
+
+  /* Pinch-zoom: drop heavy visual effects while the page is zoomed in */
+  if (window.visualViewport) {
+    const vv = window.visualViewport;
+    let timer;
+    vv.addEventListener('resize', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { root.classList.toggle('is-zoomed', vv.scale > 1.02); }, 80);
+    });
+  }
+})();
