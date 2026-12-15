@@ -121,4 +121,14 @@
   });
   show(fromHash() || 'web', { silent: true, noHash: !fromHash() });
 
+  /* ---------- Pinch-zoom: drop heavy effects while zoomed in ---------- */
+  if (window.visualViewport) {
+    const vv = window.visualViewport;
+    let zt;
+    vv.addEventListener('resize', function () {
+      clearTimeout(zt);
+      zt = setTimeout(function () { root.classList.toggle('is-zoomed', vv.scale > 1.02); }, 80);
+    });
+  }
+
 })();

@@ -1125,6 +1125,7 @@
   const root = document.documentElement;
   const video = document.querySelector('.pf-cover-video');
 
+  let allowPlay = false;
   if (video) {
     video.muted = true;
     video.defaultMuted = true;
@@ -1132,6 +1133,7 @@
     video.playsInline = true;
     const conn = navigator.connection || {};
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || conn.saveData === true;
+    allowPlay = !reduce;
     const play = () => {
       if (reduce) return;
       const p = video.play();
@@ -1162,7 +1164,14 @@
     let timer;
     vv.addEventListener('resize', () => {
       clearTimeout(timer);
-      timer = setTimeout(() => { root.classList.toggle('is-zoomed', vv.scale > 1.02); }, 80);
+      timer = setTimeout(() => {
+        const zoomed = vv.scale > 1.02;
+        root.classList.toggle('is-zoomed', zoomed);
+        if (video && allowPlay) {            // stop decoding video while the page is zoomed in
+          if (zoomed) video.pause();
+          else { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+        }
+      }, 80);
     });
   }
 })();

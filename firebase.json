@@ -1,4 +1,3 @@
-
 {
   "hosting": {
     "target": "production",
@@ -12,6 +11,10 @@
       "**/.*",
       "firebase-debug.log",
       "firebase-debug.*.log"
+    ],
+    "headers": [
+      { "source": "**/*.@(html|css|js)", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] },
+      { "source": "**/*.@(mp4|webp|jpg|jpeg|png|svg|gif|woff2)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=86400" } ] }
     ]
   }
 }

@@ -1594,3 +1594,31 @@ body::after,
 /* While the page is pinch-zoomed (set by JS) every heavy effect is switched off */
 html.is-zoomed body::before{ display: none; }
 html.is-zoomed .site-header{ -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+
+/* ======================================================================
+   Phones & tablets: lighter painting (round 2)
+   ====================================================================== */
+@media (hover: none), (pointer: coarse), (max-width: 1024px){
+  /* glow behind the profile card: plain gradients instead of a huge blurred shadow */
+  .pf-aura{
+    inset: 0; box-shadow: none;
+    background:
+      radial-gradient(60% 55% at 18% 25%, color-mix(in srgb, var(--purple) 30%, transparent), transparent 72%),
+      radial-gradient(60% 55% at 85% 88%, color-mix(in srgb, var(--pink-red) 24%, transparent), transparent 72%);
+  }
+  :root[data-theme="dark"] .pf-aura{
+    box-shadow: none;
+    background:
+      radial-gradient(60% 55% at 18% 25%, color-mix(in srgb, var(--purple) 36%, transparent), transparent 72%),
+      radial-gradient(60% 55% at 85% 88%, color-mix(in srgb, var(--pink-red) 28%, transparent), transparent 72%);
+  }
+  /* popups: a darker plain backdrop instead of blurring the whole page behind them */
+  .gh-backdrop, .tool-pop-backdrop{ -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10,6,22,.78); }
+  .game-result{ -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(12,8,26,.9); }
+  /* endless decorative pulses repaint every frame */
+  .pf-status::after, .live-dot{ animation: none; }
+}
+
+/* While zoomed in, the video layer is hidden (its still frame stays) */
+html.is-zoomed .pf-cover-video{ visibility: hidden; }
